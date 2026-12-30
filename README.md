@@ -54,7 +54,7 @@ olmayan satır "beyan" olarak işaretlenir.
 <!-- ZARF:BASLANGIC — `python zarf.py --yaz` uretir, elle duzenleme -->
 | Koşul | Güvenilirlik | Kanıt |
 |-------|--------------|-------|
-| Bağlı akış, 2D airfoil mutlak $C_d$ (M<0.3) | ✅ Yüksek | NASA TMR NACA0012 α=0°: GCI %1.7 (p=0.666), TMR sapması %4.9 |
+| Bağlı akış, 2D airfoil mutlak $C_d$ (M<0.3) | ⚠️ Bantlı | NASA TMR NACA0012 α=0°, iterasyonca tam yakınsamış en ince grid (917,504 hücre): Cd=0.008085 vs TMR 0.00809 → sapma %0.06; en ince üç gridin yayılımı %0.18, GCI tanımsız (p=-0.025), 4-seviye LSR U=%6.2. Platoda erken durdurulmuş önceki seri aynı gridde %3.5 sapıyordu |
 | Bağlı akış, 2D airfoil taşıma $C_l$ (α=8°) | ⚠️ Bantlı | NASA TMR NACA0012 α=8°: en ince grid (917,504 hücre) Cl=0.8556 vs TMR 0.862 → sapma %0.7; ancak 3-grid serisi ıraksıyor (p=-2.463) → sayısal belirsizlik Richardson ile ölçülemedi |
 | 3D araç mesh yakınsama (snappyHexMesh) | ⚠️ Gösterilemedi | MiniHawk 3D snappyHexMesh: GCI %0.12, p=3.898 (asimptotik aralık DIŞI) — TARİHSEL veri (2026-06-03, eski boru hattı; yeniden üretilemez, bkz. mesh_independence.json/_uretilemez) |
 | 3D ince-kanatlı İHA — araç hattı GCI | ⚠️ Bant yok | MiniHawk (güncel koşu): Cd=0.0192, Cl=0.0915, gövde yüzeyi 24,477 yüz ile çözüldü, ref_bump=3. Mesh bağımsızlık BANDI YOK — mesh-bağımsızlık ÇALIŞMASI YAPILMADI — ince seviye YAKINSAMADI: rezidueller PLATOYA OTURDU (limit cevrimi) {'Ux': '2.91e-06', 'Uy': '6.30e-04', 'Uz': '2.26e-05', 'p': '2.18e-04'} —. Ölçülen y⁺ ort **129** — duvar-fonksiyonu bandı (30-300) İÇİNDE. Cl=0.0915 oysa NACA2412 α=0'da ~0.25 — kamburluk hâlâ çözülmüyor; sınır ince-özellik (firar kenarı) çözünürlüğünde |

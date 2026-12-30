@@ -33,13 +33,28 @@ def _json(ad: str) -> dict:
 
 
 def _airfoil_cd() -> tuple[str, str]:
-    d = _json("tmr_gci_verdict.json")
-    g = d["gci"]
-    ref = d["TMR_referans_SST_alpha0"]
-    sapma = abs(d["Cd_richardson"] - ref) / ref * 100
-    guv = "✅ Yüksek" if d["strict_gci_verdict"].startswith("✅") else "⚠️ Şartlı"
-    return guv, (f"NASA TMR NACA0012 α=0°: GCI %{g['gci_fine_pct']:.1f} "
-                 f"(p={g['p']}), TMR sapması %{sapma:.1f}")
+    """α=0° sürükleme: iterasyonca TAM yakınsamış seri esas alınır.
+
+    `tmr_gci_verdict.json` serisi platoda erken durdurulmuştu; GCI %1.7 iterasyon
+    hatasını göstermiyordu. O seri burada yalnız referans ve kıyas için okunur.
+    """
+    eski = _json("tmr_gci_verdict.json")
+    d = _json("tmr_gci_tam_yakinsama.json")
+    ref = eski["TMR_referans_SST_alpha0"]
+    ince = max(d["seviyeler"], key=lambda x: x["cells"])
+    sapma = abs(ince["Cd"] - ref) / ref * 100
+    eski_ince = max(eski["seviyeler"], key=lambda x: x["cells"])
+    eski_sapma = abs(eski_ince["Cd"] - ref) / ref * 100
+    g, lsr = d["gci_ince_uclu"], d["lsr"]
+    gci_var = g["p_in_range"] and g["gci_fine_pct"] is not None
+    guv = "✅ Yüksek" if (sapma < 5 and gci_var and lsr["guvenilir"]) else "⚠️ Bantlı"
+    band = (f"GCI %{g['gci_fine_pct']:.1f} (p={g['p']})" if gci_var
+            else f"GCI tanımsız (p={g['p']})")
+    return guv, (f"NASA TMR NACA0012 α=0°, iterasyonca tam yakınsamış en ince grid "
+                 f"({ince['cells']:,} hücre): Cd={ince['Cd']:.6f} vs TMR {ref} → sapma "
+                 f"%{sapma:.2f}; en ince üç gridin yayılımı %{d['ince_uclu_yayilim_pct']:.2f}, "
+                 f"{band}, {lsr['n']}-seviye LSR U=%{lsr['u_pct']:.1f}. Platoda erken "
+                 f"durdurulmuş önceki seri aynı gridde %{eski_sapma:.1f} sapıyordu")
 
 
 def _arac_mesh() -> tuple[str, str]:
