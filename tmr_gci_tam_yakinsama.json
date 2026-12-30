@@ -1,0 +1,112 @@
+{
+  "vaka": "TMR NACA0012 Cd, α=0°, SST, Re=6e6 — iterasyonca tam yakınsamış 4 seviye",
+  "olcut": {
+    "pencere_ornek": 20,
+    "ornek_araligi_it": 50,
+    "tol_bagil": 1e-05
+  },
+  "seviyeler": [
+    {
+      "seviye": "225",
+      "cells": 14336,
+      "Cd": 0.008238519,
+      "durum": "yakinsadi (30000 it)",
+      "iterasyon": 30000.0,
+      "drift_son_1000": 0.0,
+      "ilk_olcut_iterasyonu": 11800.0
+    },
+    {
+      "seviye": "449",
+      "durum": "yakinsadi",
+      "iterasyon": 39250.0,
+      "Cd": 0.008071053,
+      "drift_son_1000": 8.796830757208414e-06,
+      "cells": 57344,
+      "ilk_olcut_iterasyonu": 38750.0
+    },
+    {
+      "seviye": "897",
+      "durum": "yakinsadi",
+      "iterasyon": 110450.0,
+      "Cd": 0.008078146,
+      "drift_son_1000": 9.28426533910692e-06,
+      "cells": 229376,
+      "ilk_olcut_iterasyonu": 108250.0
+    },
+    {
+      "seviye": "1793",
+      "durum": "yakinsadi",
+      "iterasyon": 257950.0,
+      "Cd": 0.008085365,
+      "drift_son_1000": 8.78133813775506e-06,
+      "cells": 917504,
+      "ilk_olcut_iterasyonu": 253600.0
+    }
+  ],
+  "_uretim": "Üretim: python tmr_cfd/tam_yakinsama.py",
+  "lsr": {
+    "yontem": "LSR (Eça-Hoekstra 2014, basitleştirilmiş)",
+    "n": 4,
+    "p": 4.0,
+    "f_exact": 0.008085,
+    "u_abs": 0.000502,
+    "u_pct": 6.21,
+    "sigma_abs": 1.3e-05,
+    "convergence": "mixed",
+    "kural": "salınımlı/karışık: ekstrapolasyon yok, U=3·Δ_M",
+    "guvenilir": false
+  },
+  "gci_ince_uclu": {
+    "p": -0.025,
+    "f_exact": null,
+    "gci_fine_pct": null,
+    "gci_med_pct": null,
+    "asymptotic": null,
+    "monotonic": true,
+    "p_in_range": false,
+    "gecersiz": "gözlenen mertebe p=-0.025 ≤ 0 — dizi ağ inceldikçe IRAKSIYOR; Richardson ekstrapolasyonu ve GCI bu seride TANIMSIZDIR. Band üretilmedi (negatif belirsizlik yayımlamaktansa 'ölçülemedi' demek doğrudur)."
+  },
+  "gci_kaba_uclu": {
+    "p": 4.561,
+    "f_exact": 0.008078,
+    "gci_fine_pct": 0.0049,
+    "gci_med_pct": 0.1147,
+    "asymptotic": 0.9991,
+    "monotonic": false,
+    "p_in_range": false
+  },
+  "sonuc": "⚠️ 4 seviye LSR: mixed, p=4.0, U=%6.21 (salınımlı/karışık: ekstrapolasyon yok, U=3·Δ_M).",
+  "iterasyon_kalan_kestirimi": {
+    "449": {
+      "egim_son_pencere": -8.870297304809052e-11,
+      "tau_it": 6410,
+      "kalan_dCd": -5.686106998115266e-07,
+      "kalan_pct": -0.007,
+      "Cd_kestirim": 0.0080705
+    },
+    "897": {
+      "egim_son_pencere": -9.66232567679046e-11,
+      "tau_it": 21347,
+      "kalan_dCd": -2.062651972409582e-06,
+      "kalan_pct": -0.026,
+      "Cd_kestirim": 0.0080761
+    },
+    "1793": {
+      "egim_son_pencere": -1.165719910749468e-10,
+      "tau_it": 69155,
+      "kalan_dCd": -8.061504926891628e-06,
+      "kalan_pct": -0.1,
+      "Cd_kestirim": 0.0080773
+    }
+  },
+  "ince_uclu_kestirimle": {
+    "p": 2.222,
+    "f_exact": 0.008078,
+    "gci_fine_pct": 0.0051,
+    "gci_med_pct": 0.0236,
+    "asymptotic": 0.9999,
+    "monotonic": true,
+    "p_in_range": true
+  },
+  "ince_uclu_yayilim_pct": 0.177
+}
